@@ -29,11 +29,10 @@ ENV/
 .codeium/
 .continue/
 
-# Resume files (kept locally, served from app/static/ only)
-Resume*.docx
-Resume*.pdf
+# Source resume files at repo root only — published copy lives at app/static/resume.pdf
+/Resume*.docx
+/Resume*.pdf
 /resume*.docx
-/resume*.pdf
 
 # OS
 .DS_Store

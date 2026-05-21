@@ -212,6 +212,123 @@ article.case-study pre code {
   color: var(--text);
 }
 
+/* Utility */
+.muted { color: var(--muted); }
+
+/* Download button */
+.btn-download {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  margin: 8px 0 32px;
+  transition: background 120ms, color 120ms;
+}
+
+.btn-download:hover {
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+/* Education */
+.ed-entry { margin-bottom: 18px; }
+.ed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.ed-degree { font-weight: 700; font-size: 16px; }
+.ed-dates {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.ed-detail {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0 0;
+  max-width: 60ch;
+}
+
+/* Certifications */
+.cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cert-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.cert-list li:last-child { border-bottom: none; }
+.cert-title { font-weight: 600; }
+.cert-date {
+  float: right;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Experience timeline */
+.timeline {
+  position: relative;
+  padding-left: 22px;
+  border-left: 1px solid var(--border);
+  margin-top: 8px;
+}
+.timeline-entry {
+  position: relative;
+  padding-bottom: 32px;
+}
+.timeline-entry:last-child { padding-bottom: 0; }
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: -27px;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+.timeline-dates {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+.timeline-title {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.timeline-title strong { font-weight: 700; }
+.timeline-detail {
+  color: var(--text);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
 footer {
   margin-top: 96px;
   padding-top: 20px;

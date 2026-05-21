@@ -4,10 +4,11 @@ from pathlib import Path
 import frontmatter
 import yaml
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from markdown_it import MarkdownIt
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -53,19 +54,15 @@ def load_projects() -> dict[str, Project]:
     return out
 
 
-SITE = load_site()
-PROJECTS = load_projects()
-
-
 def projects_sorted() -> list[Project]:
-    return sorted(PROJECTS.values(), key=lambda p: p.order)
+    return sorted(load_projects().values(), key=lambda p: p.order)
 
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(
         "pages/index.html",
-        {"request": request, "site": SITE, "projects": projects_sorted(), "active": "home"},
+        {"request": request, "site": load_site(), "projects": projects_sorted(), "active": "home"},
     )
 
 
@@ -73,18 +70,18 @@ async def index(request: Request) -> HTMLResponse:
 async def projects_index(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(
         "pages/project_index.html",
-        {"request": request, "site": SITE, "projects": projects_sorted(), "active": "projects"},
+        {"request": request, "site": load_site(), "projects": projects_sorted(), "active": "projects"},
     )
 
 
 @app.get("/projects/{slug}", response_class=HTMLResponse)
 async def project_detail(request: Request, slug: str) -> HTMLResponse:
-    project = PROJECTS.get(slug)
+    project = load_projects().get(slug)
     if project is None:
         raise HTTPException(status_code=404)
     return templates.TemplateResponse(
         "pages/project_detail.html",
-        {"request": request, "site": SITE, "project": project, "active": "projects"},
+        {"request": request, "site": load_site(), "project": project, "active": "projects"},
     )
 
 
@@ -92,5 +89,21 @@ async def project_detail(request: Request, slug: str) -> HTMLResponse:
 async def about(request: Request) -> HTMLResponse:
     return templates.TemplateResponse(
         "pages/about.html",
-        {"request": request, "site": SITE, "active": "about"},
+        {"request": request, "site": load_site(), "active": "about"},
     )
+
+
+@app.get("/robots.txt", response_class=PlainTextResponse)
+async def robots() -> str:
+    return "User-agent: *\nAllow: /\n"
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    if exc.status_code == 404:
+        return templates.TemplateResponse(
+            "pages/404.html",
+            {"request": request, "site": load_site(), "active": None},
+            status_code=404,
+        )
+    raise exc
