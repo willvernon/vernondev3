@@ -1,55 +1,57 @@
-# Minimal FastAPI + HTMX Portfolio
+# vernondev.com
 
-A minimal, professional portfolio scaffold using FastAPI, Jinja2, and HTMX with three tabs: About, Projects, Contact.
+Personal site for Will Vernon — FastAPI + Jinja2, markdown-driven content, no JS, no framework. Inspired by [karpathy.ai](https://karpathy.ai) and [mitchellh.com](https://mitchellh.com).
 
-## Quickstart (fish)
+## Quickstart
 
 ```fish
-# from repo root
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate.fish
-pip install -U pip
 pip install -r requirements.txt
-
-# run dev server
 uvicorn app.main:app --reload
 ```
 
-Then open `http://127.0.0.1:8000`.
-
-## Quickstart (conda)
-
-```bash
-# create env (Python 3.11 recommended)
-conda create -n portfolio-fastapi python=3.11 -y
-conda activate portfolio-fastapi
-
-# install deps via pip
-pip install -U pip
-pip install -r requirements.txt
-
-# run dev server
-uvicorn app.main:app --reload
-```
+Open `http://127.0.0.1:8000`.
 
 ## Structure
 
 ```
 app/
-  main.py              # FastAPI app + HTMX-aware routes
+  main.py                       # FastAPI routes + markdown loader
+  content/
+    site.yaml                   # name, positioning, currently, social links
+    projects/
+      twitter-live-sentiment.md # case study (frontmatter + markdown body)
+      genie-ai-studio.md
   templates/
-    base.html          # layout with navbar and content slot
-    partials/
-      about.html
-      projects.html
-      contact.html
+    base.html                   # shell: <head>, top nav, footer
+    pages/
+      index.html                # /
+      project_index.html        # /projects
+      project_detail.html       # /projects/{slug}
+      about.html                # /about
   static/
-    css/
-      styles.css
+    css/styles.css              # ~150 lines, hand-rolled
 ```
 
-## Notes
+## Adding a project
 
-- HTMX loads tabs via `hx-get` from `/tabs/{about|projects|contact}` and swaps into `#content`.
-- Direct navigation to `/` returns the full page with the default `about` content.
-- Customize content in `app/templates/partials/*.html` and styles in `app/static/css/styles.css`.
+1. Drop a new `.md` file in `app/content/projects/` with frontmatter:
+
+   ```yaml
+   ---
+   title: Project Name
+   slug: project-name
+   year: 2025
+   summary: One-line summary.
+   github: https://github.com/you/repo
+   order: 3
+   ---
+   ```
+
+2. Write the markdown body. Suggested section skeleton: Problem / Approach / Architecture / Tradeoffs / Result.
+3. Restart uvicorn (or rely on `--reload`); the file is loaded at startup and indexed by `slug`. Lower `order` = higher in the list.
+
+## Editing the hero / footer
+
+`app/content/site.yaml` is the single source of truth for name, positioning sentence, "currently" line, and footer links.

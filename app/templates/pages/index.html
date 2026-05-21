@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ site.name }}</h1>
+<p class="tagline">{{ site.positioning }}</p>
+<p class="currently"><strong>Currently:</strong> {{ site.currently }}</p>
+
+<h2>Projects</h2>
+{% for p in projects %}
+<div class="project">
+  <div class="title-row">
+    <a href="/projects/{{ p.slug }}">{{ p.title }}</a>
+    <span class="year">{{ p.year }}</span>
+  </div>
+  <p class="summary">{{ p.summary }}</p>
+</div>
+{% endfor %}
+{% endblock %}

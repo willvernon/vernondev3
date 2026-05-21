@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+{% block content %}
+<article class="case-study">
+  <h1>{{ project.title }}</h1>
+  <p class="meta">{{ project.year }}{% if project.github %} · <a href="{{ project.github }}">GitHub</a>{% endif %}{% if project.homepage %} · <a href="{{ project.homepage }}">Live</a>{% endif %}</p>
+  {{ project.body_html | safe }}
+</article>
+{% endblock %}

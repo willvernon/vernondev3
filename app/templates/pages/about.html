@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}About · {{ site.name }}{% endblock %}
+{% block content %}
+<h1>About</h1>
+
+<p>I'm a software engineer based in Indianapolis. The last five years I've spent building production websites, full-stack apps, ETL pipelines, internal data tools, and the dashboards and reports that turn raw data into something stakeholders can act on.</p>
+
+<p>In 2023 I started a MS in Data Science at CU Boulder. The reason: I wanted a career shift from web development to a career data science with grounding in statistics, ML, and modern data tooling so I could move from "engineer who builds cool web apps" to "engineer and data person who can also ship production code." I expect to graduate in October 2026 with a 3.95 GPA.</p>
+
+<p>Former student-athlete, ongoing sports-analytics habit — most of my side projects end up touching the NFL or NBA somehow.</p>
+
+<h2>Education</h2>
+<p>MS Data Science · University of Colorado Boulder · 2023–2026 (expected) · 3.95 GPA</p>
+<p>Associates and Technical Certification · Ivy Tech · 2018–2020 and 2024</p>
+
+<h2>Stack</h2>
+<p>Mostly Python on the data side (pandas, scikit-learn, Jupyter, Hugging Face transformers) and TypeScript on the app side (Next.js, FastAPI for Python services). Comfortable in SQL and shell. Dabbled with C++</p>
+
+<h2>Looking for</h2>
+<p>Full-time roles: data science, ML engineering, analytics engineering, or BI / data analytics. Remote-friendly, open to Indianapolis-area.</p>
+
+<h2>Contact</h2>
+<p>Best reached by email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>, or on <a href="{{ site.linkedin_url }}">LinkedIn</a>.</p>
+{% endblock %}

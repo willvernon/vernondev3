@@ -1,33 +1,96 @@
-from fastapi import FastAPI, Request
+from dataclasses import dataclass
+from pathlib import Path
+
+import frontmatter
+import yaml
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from starlette.exceptions import HTTPException as StarletteHTTPException
+from markdown_it import MarkdownIt
 
-app = FastAPI(title="Vernon Portfolio")
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
 
-# Serve static assets
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+app = FastAPI(title="Will Vernon")
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+templates = Jinja2Templates(directory=ROOT / "templates")
+md = MarkdownIt("commonmark")
 
-# Templates (Jinja2)
-templates = Jinja2Templates(directory="app/templates")
+
+@dataclass
+class Project:
+    title: str
+    slug: str
+    year: int
+    summary: str
+    github: str | None
+    homepage: str | None
+    order: int
+    body_html: str
 
 
-def render_page(request: Request, active_tab: str, partial: bool) -> HTMLResponse:
-    context = {"request": request, "active_tab": active_tab}
-    if partial:
-        return templates.TemplateResponse(f"partials/{active_tab}.html", context)
-    return templates.TemplateResponse("base.html", context)
+def load_site() -> dict:
+    return yaml.safe_load((CONTENT / "site.yaml").read_text())
+
+
+def load_projects() -> dict[str, Project]:
+    out: dict[str, Project] = {}
+    for path in sorted((CONTENT / "projects").glob("*.md")):
+        post = frontmatter.load(path)
+        meta = post.metadata
+        slug = meta["slug"]
+        out[slug] = Project(
+            title=meta["title"],
+            slug=slug,
+            year=meta["year"],
+            summary=meta["summary"],
+            github=meta.get("github") or None,
+            homepage=meta.get("homepage") or None,
+            order=meta.get("order", 999),
+            body_html=md.render(post.content),
+        )
+    return out
+
+
+SITE = load_site()
+PROJECTS = load_projects()
+
+
+def projects_sorted() -> list[Project]:
+    return sorted(PROJECTS.values(), key=lambda p: p.order)
 
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request) -> HTMLResponse:
-    return render_page(request, "about", partial=False)
+    return templates.TemplateResponse(
+        "pages/index.html",
+        {"request": request, "site": SITE, "projects": projects_sorted(), "active": "home"},
+    )
 
 
-@app.get("/tabs/{tab}", response_class=HTMLResponse)
-async def tab(request: Request, tab: str) -> HTMLResponse:
-    if tab not in {"about", "projects", "contact"}:
-        raise StarletteHTTPException(status_code=404)
-    is_htmx = request.headers.get("HX-Request", "false").lower() == "true"
-    return render_page(request, tab, partial=is_htmx)
+@app.get("/projects", response_class=HTMLResponse)
+async def projects_index(request: Request) -> HTMLResponse:
+    return templates.TemplateResponse(
+        "pages/project_index.html",
+        {"request": request, "site": SITE, "projects": projects_sorted(), "active": "projects"},
+    )
+
+
+@app.get("/projects/{slug}", response_class=HTMLResponse)
+async def project_detail(request: Request, slug: str) -> HTMLResponse:
+    project = PROJECTS.get(slug)
+    if project is None:
+        raise HTTPException(status_code=404)
+    return templates.TemplateResponse(
+        "pages/project_detail.html",
+        {"request": request, "site": SITE, "project": project, "active": "projects"},
+    )
+
+
+@app.get("/about", response_class=HTMLResponse)
+async def about(request: Request) -> HTMLResponse:
+    return templates.TemplateResponse(
+        "pages/about.html",
+        {"request": request, "site": SITE, "active": "about"},
+    )
