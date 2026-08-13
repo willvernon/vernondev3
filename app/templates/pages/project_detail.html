@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ project.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ project.summary }}{% endblock %}
 {% block content %}
 <article class="case-study">
   <h1>{{ project.title }}</h1>
