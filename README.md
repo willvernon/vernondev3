@@ -21,6 +21,7 @@ app/
   content/
     site.yaml                   # name, positioning, currently, social links
     projects/
+      statline.md
       twitter-live-sentiment.md
       nfl-scores-lines.md
       cowboys-salary-cap.md

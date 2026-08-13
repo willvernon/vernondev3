@@ -5,7 +5,7 @@ year: 2025
 summary: Public dataset pairing NFL box scores with historical betting lines, 1999–2024 seasons.
 github: https://github.com/willvernon/NFL_Scores_Lines
 homepage: ""
-order: 2
+order: 3
 ---
 
 A flat, queryable dataset combining NFL game results with the betting markets around them — every game from 1999 through 2024. Built on top of the [nflverse](https://github.com/nflverse) packages, with the goal of giving anyone doing sports-analytics work a clean starting point so they don't have to scrape, reconcile, or hand-roll the join themselves.
