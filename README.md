@@ -21,7 +21,9 @@ app/
   content/
     site.yaml                   # name, positioning, currently, social links
     projects/
-      twitter-live-sentiment.md # case study (frontmatter + markdown body)
+      twitter-live-sentiment.md
+      nfl-scores-lines.md
+      cowboys-salary-cap.md
       genie-ai-studio.md
   templates/
     base.html                   # shell: <head>, top nav, footer
@@ -30,8 +32,11 @@ app/
       project_index.html        # /projects
       project_detail.html       # /projects/{slug}
       about.html                # /about
+      404.html
   static/
-    css/styles.css              # ~150 lines, hand-rolled
+    css/styles.css
+    favicon.svg
+    resume.pdf
 ```
 
 ## Adding a project
@@ -45,12 +50,13 @@ app/
    year: 2025
    summary: One-line summary.
    github: https://github.com/you/repo
+   homepage: https://example.com
    order: 3
    ---
    ```
 
 2. Write the markdown body. Suggested section skeleton: Problem / Approach / Architecture / Tradeoffs / Result.
-3. Restart uvicorn (or rely on `--reload`); the file is loaded at startup and indexed by `slug`. Lower `order` = higher in the list.
+3. Reload the page. YAML and markdown are read on every request (uvicorn `--reload` only watches `.py` files). Lower `order` = higher in the list.
 
 ## Editing the hero / footer
 

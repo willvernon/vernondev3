@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-<!-- <h1>{{ site.name }}</h1> -->
 <h1>Summary</h1>
 <p class="tagline">{{ site.positioning }}</p>
 <p class="currently"><strong>Currently:</strong> {{ site.currently }}</p>
@@ -21,7 +20,7 @@
 <h2>Certifications</h2>
 <ul class="cert-list">
 {% for c in site.certifications %}
-  <li><span class="cert-title">{{ c.title }}</span> · <span class="muted">{{ c.issuer }}</span> <span class="cert-date">{{ c.date }}</span></li>
+  <li><span><span class="cert-title">{{ c.title }}</span> · <span class="muted">{{ c.issuer }}</span></span> <span class="cert-date">{{ c.date }}</span></li>
 {% endfor %}
 </ul>
 

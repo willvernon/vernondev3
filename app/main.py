@@ -4,7 +4,7 @@ from pathlib import Path
 import frontmatter
 import yaml
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from markdown_it import MarkdownIt
@@ -13,10 +13,15 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 
-app = FastAPI(title="Will Vernon")
+app = FastAPI(
+    title="Will Vernon",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "templates")
-md = MarkdownIt("commonmark")
+md = MarkdownIt("commonmark", options_update={"html": False})
 
 
 @dataclass
@@ -95,7 +100,29 @@ async def about(request: Request) -> HTMLResponse:
 
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots() -> str:
-    return "User-agent: *\nAllow: /\n"
+    site = load_site()
+    lines = ["User-agent: *", "Allow: /"]
+    url = (site.get("url") or "").rstrip("/")
+    if url:
+        lines.append(f"Sitemap: {url}/sitemap.xml")
+    return "\n".join(lines) + "\n"
+
+
+@app.get("/sitemap.xml")
+async def sitemap() -> Response:
+    site = load_site()
+    base = (site.get("url") or "").rstrip("/")
+    if not base:
+        raise HTTPException(status_code=404)
+    paths = ["/", "/projects", "/about"]
+    paths.extend(f"/projects/{p.slug}" for p in projects_sorted())
+    body = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    body.extend(f"  <url><loc>{base}{path}</loc></url>" for path in paths)
+    body.append("</urlset>")
+    return Response("\n".join(body) + "\n", media_type="application/xml")
 
 
 @app.exception_handler(StarletteHTTPException)
@@ -106,4 +133,4 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
             {"request": request, "site": load_site(), "active": None},
             status_code=404,
         )
-    raise exc
+    return PlainTextResponse(exc.detail or "", status_code=exc.status_code)

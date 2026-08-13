@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% block title %}About · {{ site.name }}{% endblock %}
+{% block description %}About {{ site.name }} — Indianapolis-based MS Data Science candidate looking for an entry-level analytics or data science role.{% endblock %}
 {% block content %}
 <h1>About</h1>
 
-<p>I'm a software engineer based in Indianapolis. The last five years I've spent building production websites, full-stack apps, ETL pipelines, internal data tools, and the dashboards and reports that turn raw data into something stakeholders can act on.</p>
+<p>I'm based in Indianapolis, finishing an MS in Data Science at CU Boulder. Before the degree I worked as a frontend and application developer, a data specialist, and in technical support — inventory interfaces, internal logistics tools, and SQL reporting for people who needed answers, not a query.</p>
 
-<p>In 2023 I started a MS in Data Science at CU Boulder. The reason: I wanted a career shift from web development to a career data science with grounding in statistics, ML, and modern data tooling so I could move from "engineer who builds cool web apps" to "engineer and data person who can also ship production code." I expect to graduate in October 2026 with a 3.95 GPA.</p>
+<p>I started the MS in 2023 because I wanted a real foundation in statistics, ML, and modern data tooling, not just the engineering side of shipping apps. I expect to graduate in October 2026 with a 3.95 GPA.</p>
 
 <p>Former student-athlete, ongoing sports-analytics habit — most of my side projects end up touching the NFL or NBA somehow.</p>
 
@@ -25,7 +26,7 @@
 <h2>Certifications</h2>
 <ul class="cert-list">
 {% for c in site.certifications %}
-  <li><span class="cert-title">{{ c.title }}</span> · <span class="muted">{{ c.issuer }}</span> <span class="cert-date">{{ c.date }}</span></li>
+  <li><span><span class="cert-title">{{ c.title }}</span> · <span class="muted">{{ c.issuer }}</span></span> <span class="cert-date">{{ c.date }}</span></li>
 {% endfor %}
 </ul>
 
@@ -41,7 +42,7 @@
 </div>
 
 <h2>Stack</h2>
-<p>Mostly Python on the data side (pandas, scikit-learn, Jupyter, and learning Hugging Face transformers). TypeScript and Next.js from my web-dev years. Comfortable in SQL and the shell. Some C++.</p>
+<p>Mostly Python on the data side (pandas, scikit-learn, Jupyter, and learning Hugging Face transformers). TypeScript and Next.js from earlier web work. Comfortable in SQL and the shell. Some C++.</p>
 
 <h2>Looking for</h2>
 <p>Entry-level roles in data analytics, BI, analytics engineering, or junior data science — anywhere I can put the engineering background to work while I level up the data-science side. Remote-friendly, open to Indianapolis-area.</p>
