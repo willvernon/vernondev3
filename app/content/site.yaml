@@ -1,11 +1,12 @@
 name: Will Vernon
 url: "https://vernondev.com"
-positioning: "MS Data Science student with prior application and frontend work. Building Statline — a local NFL lakehouse in Python, SQL, DuckDB, dbt, and Dagster."
+positioning: "MS Data Science student with prior application and frontend work. Building Statline, a local NFL lakehouse in Python, SQL, DuckDB, dbt, and Dagster."
 currently: "Finishing my MS at CU Boulder (graduating Jan 2027). Looking for an entry-level data engineer role."
 email: "wmvernon@proton.me"
 github_url: "https://github.com/willvernon"
 linkedin_url: "https://www.linkedin.com/in/wmvernon"
 resume_url: "/static/resume.pdf"
+resume_filename: "Will Vernon Resume.pdf"
 
 education:
   - degree: "MS, Data Science"

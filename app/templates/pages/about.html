@@ -1,52 +1,99 @@
-{% extends "base.html" %}
-{% block title %}About · {{ site.name }}{% endblock %}
-{% block description %}About {{ site.name }} — Carmel / Indianapolis MS Data Science candidate looking for an entry-level data engineer role.{% endblock %}
+{% extends "base.html" %} {% block title %}About · {{ site.name }}{% endblock %}
+{% block description %}About {{ site.name }}: Carmel / Indianapolis MS Data
+Science candidate looking for an entry-level data engineer role.{% endblock %}
 {% block content %}
 <h1>About</h1>
 
-<p>I'm based in Carmel / Indianapolis, finishing an MS in Data Science at CU Boulder (January 2027). Before the degree I did application and frontend development, data operations, and technical support — inventory interfaces, internal logistics tools, and record migration and reporting.</p>
+<p>
+	I'm based in Carmel / Indianapolis, finishing an MS in Data Science at CU
+	Boulder (January 2027). Before the degree I did application and frontend
+	development, data operations, and technical support: inventory interfaces,
+	internal logistics tools, and record migration and reporting.
+</p>
 
-<p>I started the MS in 2023 because I wanted a real foundation in statistics, ML, and modern data tooling, not just the engineering side of shipping apps. Right now that looks like Statline: a local NFL lakehouse in Python, SQL, DuckDB/DuckLake, dbt, and Dagster.</p>
+<p>
+	I started the MS in 2023 because I wanted a real foundation in statistics, ML,
+	and modern data tooling, not just the engineering side of shipping apps. Right
+	now that looks like Statline: a local NFL lakehouse in Python, SQL,
+	DuckDB/DuckLake, dbt, and Dagster.
+</p>
 
-<p>Former student-athlete, ongoing sports-analytics habit — most of my side projects end up touching the NFL or NBA somehow.</p>
+<p>
+	Former student-athlete, ongoing sports-analytics habit. Most of my side
+	projects end up touching the NFL or NBA somehow.
+</p>
 
-<p><a class="btn-download" href="{{ site.resume_url }}" download>Download Resume ↓</a></p>
+<p>
+	<a
+		class="btn-download"
+		href="{{ site.resume_url }}"
+		download="{{ site.resume_filename }}"
+		>Download Resume ↓</a
+	>
+</p>
 
 <h2>Education</h2>
 {% for ed in site.education %}
 <div class="ed-entry">
-  <div class="ed-row">
-    <span class="ed-degree">{{ ed.degree }} · <span class="muted">{{ ed.institution }}</span></span>
-    <span class="ed-dates">{{ ed.dates }}</span>
-  </div>
-  {% if ed.detail %}<p class="ed-detail">{{ ed.detail }}</p>{% endif %}
+	<div class="ed-row">
+		<span class="ed-degree"
+			>{{ ed.degree }} · <span class="muted">{{ ed.institution }}</span></span
+		>
+		<span class="ed-dates">{{ ed.dates }}</span>
+	</div>
+	{% if ed.detail %}
+	<p class="ed-detail">{{ ed.detail }}</p>
+	{% endif %}
 </div>
 {% endfor %}
 
 <h2>Certifications</h2>
 <ul class="cert-list">
-{% for c in site.certifications %}
-  <li><span><span class="cert-title">{{ c.title }}</span> · <span class="muted">{{ c.issuer }}</span></span> <span class="cert-date">{{ c.date }}</span></li>
-{% endfor %}
+	{% for c in site.certifications %}
+	<li>
+		<span
+			><span class="cert-title">{{ c.title }}</span> ·
+			<span class="muted">{{ c.issuer }}</span></span
+		>
+		<span class="cert-date">{{ c.date }}</span>
+	</li>
+	{% endfor %}
 </ul>
 
 <h2>Experience</h2>
 <div class="timeline">
-{% for job in site.experience %}
-  <div class="timeline-entry">
-    <div class="timeline-dates">{{ job.dates }}</div>
-    <div class="timeline-title"><strong>{{ job.role }}</strong> · <span class="muted">{{ job.company }}</span></div>
-    {% if job.detail %}<p class="timeline-detail">{{ job.detail }}</p>{% endif %}
-  </div>
-{% endfor %}
+	{% for job in site.experience %}
+	<div class="timeline-entry">
+		<div class="timeline-dates">{{ job.dates }}</div>
+		<div class="timeline-title">
+			<strong>{{ job.role }}</strong> ·
+			<span class="muted">{{ job.company }}</span>
+		</div>
+		{% if job.detail %}
+		<p class="timeline-detail">{{ job.detail }}</p>
+		{% endif %}
+	</div>
+	{% endfor %}
 </div>
 
 <h2>Stack</h2>
-<p>Python and SQL on the data side (pandas, DuckDB/DuckLake, dbt, Dagster, and learning Hugging Face transformers). TypeScript and Next.js from earlier web work. Comfortable in the shell. Some C++.</p>
+<p>
+	Python and SQL on the data side (pandas, DuckDB/DuckLake, dbt, Dagster, and
+	learning Hugging Face transformers). TypeScript and Next.js from earlier web
+	work. Comfortable in the shell. Some C++.
+</p>
 
 <h2>Looking for</h2>
-<p>Entry-level data engineer roles — anywhere I can put the software background to work on pipelines, modeling, and warehouse-style tooling. Remote-friendly, open to Indianapolis-area.</p>
+<p>
+	Entry-level data engineer roles, anywhere I can put the software background to
+	work on pipelines, modeling, and warehouse-style tooling. Remote-friendly,
+	open to Indianapolis-area.
+</p>
 
 <h2>Contact</h2>
-<p>Best reached by email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>, or on <a href="{{ site.linkedin_url }}">LinkedIn</a>.</p>
+<p>
+	Best reached by email at
+	<a href="mailto:{{ site.email }}">{{ site.email }}</a>, or on
+	<a href="{{ site.linkedin_url }}">LinkedIn</a>.
+</p>
 {% endblock %}

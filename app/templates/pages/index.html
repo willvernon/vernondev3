@@ -1,48 +1,69 @@
-{% extends "base.html" %}
-{% block content %}
+{% extends "base.html" %} {% block content %}
 <h1>Summary</h1>
 <p class="tagline">{{ site.positioning }}</p>
 <p class="currently"><strong>Currently:</strong> {{ site.currently }}</p>
 
-<p><a class="btn-download" href="{{ site.resume_url }}" download>Download Resume ↓</a></p>
+<p>
+	<a
+		class="btn-download"
+		href="{{ site.resume_url }}"
+		download="{{ site.resume_filename }}"
+		>Download Resume ↓</a
+	>
+</p>
 
 <h2>Education</h2>
 {% for ed in site.education %}
 <div class="ed-entry">
-  <div class="ed-row">
-    <span class="ed-degree">{{ ed.degree }} · <span class="muted">{{ ed.institution }}</span></span>
-    <span class="ed-dates">{{ ed.dates }}</span>
-  </div>
-  {% if ed.detail %}<p class="ed-detail">{{ ed.detail }}</p>{% endif %}
+	<div class="ed-row">
+		<span class="ed-degree"
+			>{{ ed.degree }} · <span class="muted">{{ ed.institution }}</span></span
+		>
+		<span class="ed-dates">{{ ed.dates }}</span>
+	</div>
+	{% if ed.detail %}
+	<p class="ed-detail">{{ ed.detail }}</p>
+	{% endif %}
 </div>
 {% endfor %}
 
 <h2>Certifications</h2>
 <ul class="cert-list">
-{% for c in site.certifications %}
-  <li><span><span class="cert-title">{{ c.title }}</span> · <span class="muted">{{ c.issuer }}</span></span> <span class="cert-date">{{ c.date }}</span></li>
-{% endfor %}
+	{% for c in site.certifications %}
+	<li>
+		<span
+			><span class="cert-title">{{ c.title }}</span> ·
+			<span class="muted">{{ c.issuer }}</span></span
+		>
+		<span class="cert-date">{{ c.date }}</span>
+	</li>
+	{% endfor %}
 </ul>
 
 <h2>Projects</h2>
 {% for p in projects %}
 <div class="project">
-  <div class="title-row">
-    <a href="/projects/{{ p.slug }}">{{ p.title }}</a>
-    <span class="year">{{ p.year }}</span>
-  </div>
-  <p class="summary">{{ p.summary }}</p>
+	<div class="title-row">
+		<a href="/projects/{{ p.slug }}">{{ p.title }}</a>
+		<span class="year">{{ p.year }}</span>
+	</div>
+	<p class="summary">{{ p.summary }}</p>
 </div>
 {% endfor %}
 
 <h2>Experience</h2>
 <div class="timeline">
-{% for job in site.experience %}
-  <div class="timeline-entry">
-    <div class="timeline-dates">{{ job.dates }}</div>
-    <div class="timeline-title"><strong>{{ job.role }}</strong> · <span class="muted">{{ job.company }}</span></div>
-    {% if job.detail %}<p class="timeline-detail">{{ job.detail }}</p>{% endif %}
-  </div>
-{% endfor %}
+	{% for job in site.experience %}
+	<div class="timeline-entry">
+		<div class="timeline-dates">{{ job.dates }}</div>
+		<div class="timeline-title">
+			<strong>{{ job.role }}</strong> ·
+			<span class="muted">{{ job.company }}</span>
+		</div>
+		{% if job.detail %}
+		<p class="timeline-detail">{{ job.detail }}</p>
+		{% endif %}
+	</div>
+	{% endfor %}
 </div>
 {% endblock %}
