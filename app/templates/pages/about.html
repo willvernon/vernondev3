@@ -6,9 +6,9 @@ Science candidate looking for an entry-level data engineer role.{% endblock %}
 
 <p>
 	I'm based in Carmel / Indianapolis, finishing an MS in Data Science at CU
-	Boulder (January 2027). Before the degree I did application and frontend
-	development, data operations, and technical support: inventory interfaces,
-	internal logistics tools, and record migration and reporting.
+	Boulder (expected March 2027). Before the degree I did frontend
+	development, data operations, sales, and technical support: inventory interfaces in
+	Twig, internal logistics tools, and a dealer-system record migration.
 </p>
 
 <p>
@@ -20,7 +20,7 @@ Science candidate looking for an entry-level data engineer role.{% endblock %}
 
 <p>
 	Former student-athlete, ongoing sports-analytics habit. Most of my side
-	projects end up touching the NFL or NBA somehow.
+	projects end up touching sports somehow.
 </p>
 
 <p>
@@ -60,7 +60,7 @@ Science candidate looking for an entry-level data engineer role.{% endblock %}
 	{% endfor %}
 </ul>
 
-<h2>Experience</h2>
+<h2>Technical experience</h2>
 <div class="timeline">
 	{% for job in site.experience %}
 	<div class="timeline-entry">
@@ -76,18 +76,35 @@ Science candidate looking for an entry-level data engineer role.{% endblock %}
 	{% endfor %}
 </div>
 
+{% if site.additional_experience %}
+<h2>Additional experience</h2>
+<div class="timeline">
+	{% for job in site.additional_experience %}
+	<div class="timeline-entry">
+		<div class="timeline-dates">{{ job.dates }}</div>
+		<div class="timeline-title">
+			<strong>{{ job.role }}</strong> ·
+			<span class="muted">{{ job.company }}</span>
+		</div>
+		{% if job.detail %}
+		<p class="timeline-detail">{{ job.detail }}</p>
+		{% endif %}
+	</div>
+	{% endfor %}
+</div>
+{% endif %}
+
 <h2>Stack</h2>
 <p>
-	Python and SQL on the data side (pandas, DuckDB/DuckLake, dbt, Dagster, and
-	learning Hugging Face transformers). TypeScript and Next.js from earlier web
-	work. Comfortable in the shell. Some C++.
+	Python and SQL on the data side (pandas, DuckDB/DuckLake, dbt, Dagster,
+	Parquet). Hugging Face transformers on the Data Mining capstone. Prior web
+	work, 2021 to 2023: Twig, JavaScript, TypeScript, React, Next.js. Tooling:
+	Git, Docker Compose, uv.
 </p>
 
 <h2>Looking for</h2>
 <p>
-	Entry-level data engineer roles, anywhere I can put the software background to
-	work on pipelines, modeling, and warehouse-style tooling. Remote-friendly,
-	open to Indianapolis-area.
+	Entry-level data engineer roles. Indianapolis, Chicago, Austin, or remote.
 </p>
 
 <h2>Contact</h2>
