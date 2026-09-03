@@ -10,7 +10,7 @@ order: 1
 
 Local medallion pipeline for historical NFL data. Python ingest from `nflreadpy` lands in DuckLake bronze; dbt builds silver staging and gold star-schema marts (player-game and team-game facts); Dagster orchestrates bronze → silver → gold as local assets.
 
-I kept rebuilding the same public NFL sources for hobby models. The sources were fine; the glue wasn't. Statline is the pipeline so the data is already in a clean, queryable place when I need it, and a walkthrough I can defend for data engineer roles.
+I kept rebuilding the same public NFL sources for hobby models. The sources were fine; the glue wasn't. Statline is the pipeline so the data is already in a clean, queryable place when I need it.
 
 ## Stack (and the pivot)
 

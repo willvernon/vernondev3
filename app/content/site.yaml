@@ -1,7 +1,7 @@
 name: Will Vernon
 url: "https://vernondev.com"
 positioning: "MS Data Science candidate at CU Boulder. Building Statline, a local NFL lakehouse in Python, SQL, DuckDB, dbt, and Dagster."
-currently: "Finishing my MS at CU Boulder (expected Jan 2027). Looking for an entry-level data engineer role."
+currently: "Finishing my MS at CU Boulder (expected March 2027). Looking for an entry-level role."
 email: "wmvernon@proton.me"
 github_url: "https://github.com/willvernon"
 linkedin_url: "https://www.linkedin.com/in/wmvernon"
@@ -11,7 +11,7 @@ resume_filename: "Will Vernon Resume.pdf"
 education:
   - degree: "MS, Data Science"
     institution: "University of Colorado Boulder"
-    dates: "Oct 2023 – Jan 2027 (expected)"
+    dates: "Oct 2023 – Mar 2027 (expected)"
     detail: "Coursework: Probability, Supervised Machine Learning, Data Mining, SQL & Relational Databases, Algorithms"
   - degree: "Associate Degree & Technical Certificate"
     institution: "Ivy Tech Community College"
