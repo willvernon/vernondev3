@@ -1,7 +1,7 @@
 ---
 title: 'Statline: Local NFL Lakehouse'
 slug: statline
-year: 2026
+year: 2025
 summary: 'Local NFL lakehouse: nflreadpy into DuckLake bronze, 12 dbt models into a star schema, orchestrated with Dagster.'
 github: https://github.com/willvernon/Statline
 homepage: ''

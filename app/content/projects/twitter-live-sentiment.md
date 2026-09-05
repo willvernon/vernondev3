@@ -1,7 +1,7 @@
 ---
 title: 'X/Twitter Threat Analysis Pipeline'
 slug: twitter-live-sentiment
-year: 2026
+year: 2025
 summary: 'Rolling 24-hour X API pipeline: spam filter, VADER sentiment, and a zero-shot threat classifier into SQLite.'
 github: https://github.com/willvernon/twitter_threat_pipeline
 homepage: ''
