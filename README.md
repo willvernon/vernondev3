@@ -1,6 +1,6 @@
 # vernondev.com
 
-Personal site for Will Vernon: FastAPI + Jinja2, markdown-driven content, no JS, no framework. Inspired by [karpathy.ai](https://karpathy.ai) and [mitchellh.com](https://mitchellh.com).
+Personal site for Will Vernon: FastAPI + Jinja2, markdown-driven content, no JS, no framework.
 
 ## Quickstart
 
