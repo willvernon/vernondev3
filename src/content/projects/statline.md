@@ -2,19 +2,19 @@
 title: 'Statline: Local NFL Lakehouse'
 slug: statline
 year: 2025
-summary: 'Local NFL lakehouse: nflreadpy into DuckLake bronze, 12 dbt models into a star schema, orchestrated with Dagster.'
+summary: 'Local NFL lakehouse: Python ingest into DuckLake, 12 dbt models building a star schema, run with Dagster.'
 github: https://github.com/willvernon/Statline
 homepage: ''
 order: 1
 ---
 
-Local medallion pipeline for historical NFL data. Python ingest from `nflreadpy` lands in DuckLake bronze; dbt builds silver staging and gold star-schema marts (player-game and team-game facts); Dagster orchestrates bronze → silver → gold as local assets.
+I kept rebuilding the same public NFL sources for hobby models. The sources were fine; the glue wasn't. Statline is the pipeline that keeps that data clean and queryable, so it's ready when I need it.
 
-I kept rebuilding the same public NFL sources for hobby models. The sources were fine; the glue wasn't. Statline is the pipeline so the data is already in a clean, queryable place when I need it.
+It's a local medallion pipeline. Python pulls historical data with `nflreadpy` into DuckLake (bronze). dbt cleans it into staging views (silver) and builds a star schema of player-game and team-game facts (gold). Dagster runs bronze → silver → gold as local assets.
 
 ## Stack (and the pivot)
 
-Originally scoped for Databricks + Unity Catalog + Delta. One sport and ~25 seasons of box scores does not need distributed compute, so it stayed on a single-machine stack:
+I first planned it on Databricks with Unity Catalog and Delta. One sport and about 25 seasons of box scores doesn't need distributed compute, so I kept it on a single machine:
 
 - **Extract:** Python + `nflreadpy`
 - **Storage:** DuckLake (SQL catalog + Parquet)
@@ -27,6 +27,8 @@ Originally scoped for Databricks + Unity Catalog + Delta. One sport and ~25 seas
 - `fact_team_game`: one row per team per game
 - `dim_player`, `dim_team`, `dim_game`
 
-Bronze stays source-shaped. Silver is clean/rename/filter. Gold is the star schema for analysis and a sports app.
+Bronze keeps the source's shape. Silver cleans, renames and filters. Gold is the star schema, meant for analysis and, down the road, a sports app.
 
-Done: bronze ingest, silver staging, gold marts, local Dagster. Not built yet: live game feeds, multi-sport.
+## Where it stands
+
+Done: bronze ingest, silver staging, gold marts and local Dagster. Not built yet: live game feeds and other sports.

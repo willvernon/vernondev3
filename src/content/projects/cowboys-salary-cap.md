@@ -2,14 +2,14 @@
 title: Cowboys Salary Cap Breakdown
 slug: cowboys-salary-cap
 year: 2024
-summary: 'MS-DS Data Visualization final: EDA and viz on the 24–25 Dallas Cowboys salary cap.'
+summary: "Data Visualization final for my MS: where the Dallas Cowboys' 2024–25 salary cap money actually goes."
 github: https://github.com/willvernon/Cowboys-Salary-Cap-Table
 homepage: ''
-order: 4
+order: 6
 ---
 
-Final project for the Data Visualization course at CU Boulder. The brief was open: pick a topic, do an EDA, build a useful viz. I picked the Dallas Cowboys' 24–25 salary cap. The recent contract structures had become controversial, and I wanted to see how the dollars actually distributed across the roster.
+My final project for the Data Visualization course at CU Boulder. The brief was open: pick a topic, explore the data, build a useful visualization. I picked the Dallas Cowboys' 2024–25 salary cap. Their recent contracts had become controversial, and I wanted to see how the money was actually spread across the roster.
 
-The dataset is hand-assembled from public reporting (acknowledging some rounding error and human-input risk, documented in the repo). The visualization shows where the dollars concentrate, what the dead-money picture looks like, and how the top-of-the-roster contracts shape what's left for the rest.
+I put the dataset together by hand from public reporting, so there's some rounding error and room for typos, which I note in the repo. The visualization shows where the money is concentrated, what the dead money looks like, and how the biggest contracts shape what's left for everyone else.
 
-A small project, but a useful one, and the first time I built a from-scratch dataset for a viz deliverable rather than reaching for someone else's CSV.
+A small project, but it was the first time I built my own dataset from scratch for a visualization instead of grabbing someone else's CSV.

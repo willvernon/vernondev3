@@ -2,12 +2,12 @@
 title: Genie AI Studio
 slug: genie-ai-studio
 year: 2023
-summary: 'Multi-model AI SaaS platform: chat, image, and code generation behind a single Next.js app.'
+summary: 'Next.js app with AI chat, image and code generation in one place. A 2023 learning project.'
 github: https://github.com/willvernon/genie-ai-studio
 homepage: ''
-order: 5
+order: 7
 ---
 
-A Next.js / TypeScript app exposing multiple AI capabilities (text chat, image generation, code generation) behind a single product surface. Built in 2023 as a learn-by-shipping project covering the Next.js 13 app router, auth and subscription flows, and the practical UX of streaming model output.
+A Next.js and TypeScript app that puts AI chat, image generation and code generation in one place. I built it in 2023 to learn by building something complete: the Next.js 13 App Router, sign-in and subscriptions, and how to make streamed model output feel good to use.
 
-The Vercel demo is no longer live; the code is on GitHub.
+The demo isn't live anymore, but the code is on GitHub.

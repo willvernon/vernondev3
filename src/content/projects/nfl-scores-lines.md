@@ -5,18 +5,18 @@ year: 2025
 summary: Public dataset pairing NFL box scores with historical betting lines, 1999–2024 seasons.
 github: https://github.com/willvernon/NFL_Scores_Lines
 homepage: ''
-order: 3
+order: 5
 ---
 
-A flat, queryable dataset combining NFL game results with the betting markets around them: every game from 1999 through 2024. Built on top of the [nflverse](https://github.com/nflverse) packages, with the goal of giving anyone doing sports-analytics work a clean starting point so they don't have to scrape, reconcile, or hand-roll the join themselves.
+Every NFL game from 1999 through 2024, with the result and the betting lines in the same row. It's built on the [nflverse](https://github.com/nflverse) packages. I wanted anyone doing sports analytics to have a clean starting point, without having to scrape the data, reconcile it and write the join themselves.
 
 ## What's in it
 
 Two CSVs:
 
-- **`betting_data99-25.csv`:** `game_id`, `season`, `week`, `game_type`, home / away teams and scores, `spread_line`, `total_line`, over/under odds, moneylines, and spread odds for both sides
-- **`nfl_teams.csv`:** team metadata: abbreviation, name, division, conference, team colors, and logo URLs (ESPN, Wikipedia, league)
+- **`betting_data99-25.csv`:** `game_id`, `season`, `week`, `game_type`, home and away teams and scores, `spread_line`, `total_line`, over/under odds, moneylines, and spread odds for both sides
+- **`nfl_teams.csv`:** team details: abbreviation, name, division, conference, team colors, and logo URLs (ESPN, Wikipedia, league)
 
-## Use cases
+## What you can do with it
 
-Backtesting a betting strategy. Training a score-prediction model against a market baseline. Building visualizations that compare actual outcomes to where the line opened. Joining clean team metadata onto your own analysis without hand-typing division and conference lookups.
+Backtest a betting strategy. Train a score-prediction model and compare it to the market. Chart actual results against where the line opened. Add divisions, conferences and team colors to your own analysis without typing them in by hand.
