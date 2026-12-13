@@ -12,10 +12,11 @@ Every NFL game from 1999 through 2024, with the result and the betting lines in 
 
 ## What's in it
 
-Two CSVs:
+Three CSVs:
 
 - **`betting_data_99-25.csv`:** `game_id`, `season`, `week`, `game_type`, home and away teams and scores, `spread_line`, `total_line`, over/under odds, moneylines, and spread odds for both sides
 - **`nfl_teams.csv`:** team details: abbreviation, name, division, conference, team colors, and logo URLs (ESPN, Wikipedia, league)
+- **`nfl_stadiums.csv`:** 120 stadiums, including closed and international ones: location, roof type (outdoor, indoor or retractable), climate, surface, capacity, the years each opened and closed, coordinates, elevation, and a linked weather station. Some older stadiums are missing details.
 
 ## What you can do with it
 
