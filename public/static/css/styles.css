@@ -1,3 +1,42 @@
+/* iA Writer Quattro S for all text; iA Writer Mono S for code, so ASCII diagrams line up.
+   Credited in the footer, as iA asks.
+   Both are SIL Open Font License, see /static/fonts/LICENSE.md. */
+@font-face {
+  font-family: "iA Writer Quattro S";
+  src: url("/static/fonts/iAWriterQuattroS-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Quattro S";
+  src: url("/static/fonts/iAWriterQuattroS-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Quattro S";
+  src: url("/static/fonts/iAWriterQuattroS-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Quattro S";
+  src: url("/static/fonts/iAWriterQuattroS-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "iA Writer Mono S";
+  src: url("/static/fonts/iAWriterMonoS-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #161616;
   --text: #e8e8e8;
@@ -26,7 +65,7 @@ html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 16px/1.65 "iA Writer Quattro S", ui-monospace, Menlo, monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -214,6 +253,10 @@ article.case-study em {
   font-style: italic;
 }
 
+code, pre {
+  font-family: "iA Writer Mono S", ui-monospace, Menlo, monospace;
+}
+
 article.case-study code {
   background: var(--border);
   padding: 1px 6px;
@@ -252,9 +295,12 @@ article.case-study pre code {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 13px;
-  margin: 8px 0 32px;
+  margin-top: 8px;
   transition: background 120ms, color 120ms;
 }
+
+.resume { margin: 0; }
+.resume + h2 { margin-top: 32px; }
 
 .btn-download:hover {
   background: var(--accent);
@@ -372,6 +418,14 @@ footer {
 
 footer a {
   color: var(--muted);
+}
+
+footer .credit {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none; /* keep "iA" spelled the way iA spells it */
+  letter-spacing: normal;
 }
 
 footer a:hover {

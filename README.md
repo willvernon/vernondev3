@@ -27,7 +27,7 @@ src/
     projects/[slug].astro   # /projects/<slug>
     404.astro
     robots.txt.ts, sitemap.xml.ts
-public/static/              # served as-is: styles.css, favicon.svg, resume.pdf
+public/static/              # served as-is: styles.css, fonts/, favicon.svg, resume.pdf
 tests/                      # node:test checks against the built site
 ```
 
@@ -47,7 +47,7 @@ order: 3
 ---
 ```
 
-Lower `order` = higher in the list; the two lowest appear on the home page. The build fails with a clear message if a required field is missing.
+Lower `order` = higher in the list; the five lowest appear on the home page. The build fails with a clear message if a required field is missing.
 
 ## Adding a plugin
 

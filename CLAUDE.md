@@ -21,7 +21,7 @@ Personal site (vernondev.com). Static [Astro](https://astro.build) site: content
 - Markdown uses Astro's built-in renderer with `smartypants` and syntax highlighting off, so text and code blocks render as written and code uses the site CSS.
 
 **Routes** (`src/pages/`):
-- `/` — `index.astro`: hero, resume button, top two projects
+- `/` — `index.astro`: hero, resume button, top five projects
 - `/projects` — `projects/index.astro`: all projects, then the Plugins section (from `site.plugins`, external GitHub links)
 - `/projects/{slug}` — `projects/[slug].astro`: rendered case study
 - `/about` — `about.astro`: fuller bio, education, certifications, experience
@@ -31,6 +31,8 @@ Personal site (vernondev.com). Static [Astro](https://astro.build) site: content
 **Layout:** every page wraps `src/layouts/Base.astro` (head with meta description + OG/Twitter tags from `title`/`description` props, nav, footer). Active nav link comes from the `active` prop. Canonical URLs are clean paths (`/about`); the build uses `build.format: "file"` + `trailingSlash: "never"`.
 
 **Static files:** `public/static/` (served at `/static/...`): `css/styles.css`, `favicon.svg`, `resume.pdf`. Replace the PDF in place when updating.
+
+**Fonts:** self-hosted in `public/static/fonts/` (SIL OFL, license alongside). All text is iA Writer Quattro S (regular, bold, italics); code and `pre` use iA Writer Mono S so ASCII diagrams stay aligned. iA asks for credit when the fonts are used outside a text editor, so the footer says "Set in iA Writer Quattro". Quattro S only ships 400 and 700, so heavier weights in the CSS render as 700.
 
 ## Tests
 

@@ -37,6 +37,8 @@ const navClass = (name: Props["active"]) => (active === name ? "active" : undefi
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
+    <link rel="preload" href="/static/fonts/iAWriterQuattroS-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/static/fonts/iAWriterQuattroS-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
     <link rel="stylesheet" href="/static/css/styles.css" />
   </head>
@@ -59,6 +61,7 @@ const navClass = (name: Props["active"]) => (active === name ? "active" : undefi
         <a href={site.github_url}>GitHub</a> ·
         <a href={site.linkedin_url}>LinkedIn</a> ·
         <a href={site.resume_url}>Resume</a>
+        <p class="credit">Set in <a href="https://ia.net/writer">iA Writer Quattro</a></p>
       </footer>
     </div>
   </body>
