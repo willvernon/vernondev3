@@ -1,7 +1,7 @@
 name: Will Vernon
 url: "https://vernondev.com"
-positioning: "MS Data Science candidate at CU Boulder. Building Statline, a local NFL lakehouse in Python, SQL, DuckDB, dbt, and Dagster."
-currently: "Finishing my MS at CU Boulder (2027). Looking for an entry-level role."
+positioning: "MS Data Science candidate at CU Boulder. My portfolio project is Statline, a local NFL lakehouse in Python, SQL, DuckDB, dbt, and Dagster."
+currently: "Finishing my MS at CU Boulder (2027)"
 email: "wvern@protonmail.com"
 github_url: "https://github.com/willvernon"
 linkedin_url: "https://www.linkedin.com/in/wmvernon"
@@ -11,7 +11,7 @@ resume_filename: "Will Vernon Resume.pdf"
 education:
   - degree: "MS, Data Science"
     institution: "University of Colorado Boulder"
-    dates: "Oct 2023 – Mar 2027 (expected)"
+    dates: "Oct 2023 – May 2027 (expected)"
     detail: "GPA 3.72 · Coursework: Probability, Supervised Machine Learning, Data Mining, SQL & Relational Databases, Algorithms"
   - degree: "Associate Degree & Technical Certificate"
     institution: "Ivy Tech Community College"
@@ -37,12 +37,12 @@ experience:
   - role: "Technical Project Lead (Contract)"
     company: "Big Bison Logistics"
     dates: "Oct 2021 – Sep 2022"
-    detail: "Owned delivery of an internal operations application covering job assignments, invoicing, paperwork, and resource storage: set the platform decision and screen layouts, defined requirements, coordinated the developer who built it, and ran in-house user testing and debugging through rollout."
+    detail: "Project lead of an internal operations application covering job assignments, invoicing, paperwork, and resource storage: set the platform decision and screen layouts, defined requirements, coordinated the developer who built it, and ran in-house user testing and debugging through rollout."
   - role: "Data Specialist"
     company: "Tom Wood Automotive"
     dates: "Oct 2020 – Sep 2021"
     detail: "Migrated customer, inventory, and sales records from spreadsheet exports into a new dealer management system during a platform cutover; validated loaded records."
-  - role: "Software Developer Intern"
+  - role: "Software Development Intern"
     company: "BitLoft"
     dates: "May 2018 – Aug 2019"
     detail: "Built internal desktop and mobile tools and data collection features."
@@ -64,3 +64,13 @@ additional_experience:
     company: "Big Bison Logistics"
     dates: "Oct 2021 – Sep 2022"
     detail: "Close protection for ultra-high-net-worth clients on domestic and international travel; concurrent with the contract role listed above."
+
+plugins:
+  - title: "Vault Quick"
+    year: 2026
+    summary: "Raycast extension: search a Markdown vault, preview the note, and edit it in Neovim in Rex's Quick Terminal. Local only."
+    github: "https://github.com/willvernon/Obsidian-Quick-Edit"
+  - title: "pi-pretty-compact"
+    year: 2026
+    summary: "Extension for the pi coding agent: pi-pretty's prompt box and working shimmer, reworked to run alongside pi-compact-tools."
+    github: "https://github.com/willvernon/Pi-pretty-compact"

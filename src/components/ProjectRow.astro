@@ -1,0 +1,20 @@
+---
+// One row in a project list: linked title, year, one-line summary.
+interface Props {
+  href: string;
+  title: string;
+  year: number;
+  summary: string;
+  external?: boolean;
+}
+
+const { href, title, year, summary, external = false } = Astro.props;
+---
+
+<div class="project">
+  <div class="title-row">
+    <a href={href}>{title}{external && " ↗"}</a>
+    <span class="year">{year}</span>
+  </div>
+  <p class="summary">{summary}</p>
+</div>

@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../lib/site";
+---
+
+<Base title={`404 · ${site.name}`} description="Page not found." canonical={false}>
+  <h1>404</h1>
+  <p class="tagline">That page doesn't exist.</p>
+  <p><a href="/">← Back to home</a></p>
+</Base>

@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import ResumeButton from "../components/ResumeButton.astro";
+import { site, getProjects } from "../lib/site";
+
+// The landing page shows the top two projects by `order`.
+const featured = (await getProjects()).slice(0, 2);
+---
+
+<Base active="home">
+  <h1 class="visually-hidden">{site.name}</h1>
+  <p class="tagline">{site.positioning}</p>
+  <p class="currently"><strong>Currently:</strong> {site.currently}</p>
+
+  <ResumeButton />
+
+  <h2>Projects</h2>
+  {featured.map((p) => <ProjectRow href={`/projects/${p.data.slug}`} {...p.data} />)}
+  <p class="more"><a href="/projects">All projects →</a></p>
+</Base>

@@ -1,0 +1,65 @@
+---
+// Shared shell for every page: <head>, top nav, footer.
+import { site } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: "home" | "projects" | "about";
+  /** Set false on pages that shouldn't claim a URL (the 404 page). */
+  canonical?: boolean;
+}
+
+const { title = site.name, description = site.positioning, active, canonical: hasCanonical = true } = Astro.props;
+// At build time the path is the output file ("/about.html", "/index.html"); turn it into the clean URL ("/about", "/").
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1") || "/";
+const canonical = hasCanonical ? new URL(cleanPath, site.url).href : undefined;
+const navClass = (name: Props["active"]) => (active === name ? "active" : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#161616" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="top">
+        <a href="/" class="brand">{site.name}</a>
+        <div class="links">
+          <a href="/" class={navClass("home")}>Home</a>
+          <a href="/projects" class={navClass("projects")}>Projects</a>
+          <a href="/about" class={navClass("about")}>About</a>
+          <a href={site.resume_url}>Resume</a>
+        </div>
+      </nav>
+
+      <slot />
+
+      <footer>
+        <a href={`mailto:${site.email}`}>Email</a> ·
+        <a href={site.github_url}>GitHub</a> ·
+        <a href={site.linkedin_url}>LinkedIn</a> ·
+        <a href={site.resume_url}>Resume</a>
+      </footer>
+    </div>
+  </body>
+</html>

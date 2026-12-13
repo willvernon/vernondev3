@@ -4,41 +4,40 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Dev Server
 
-```fish
-source .venv/bin/activate.fish
-uvicorn app.main:app --reload
+```sh
+npm install      # first time only
+npm run dev      # http://localhost:4321
+npm test         # astro build, then node:test against dist/
 ```
-
-If the venv doesn't exist: `python3 -m venv .venv && source .venv/bin/activate.fish && pip install -r requirements.txt`.
 
 ## Architecture
 
-Personal site (vernondev.com). FastAPI serves Jinja2-rendered HTML; content lives in markdown + yaml files. No JS, no CSS framework — bear-blog aesthetic: dark background, red accent, uppercase bold headings, single column (~720px).
+Personal site (vernondev.com). Static [Astro](https://astro.build) site: content lives in markdown + yaml, Astro renders every page to plain HTML at build time. Deployed on Vercel (`vercel.json` pins the framework and clean URLs). No client JS, no CSS framework — bear-blog aesthetic: dark background, red accent, uppercase bold headings, single column (~720px).
 
 **Content pipeline:**
-- `app/content/site.yaml` holds bio, positioning, education, certifications, experience timeline, and social links.
-- `app/content/projects/*.md` are case studies with YAML frontmatter (`title`, `slug`, `year`, `summary`, `github`, `homepage`, `order`) and a markdown body.
-- `app/main.py` calls `load_site()` and `load_projects()` **on every request** (not at import time). Edits to yaml or markdown show up on the next page load with no server restart — important because `uvicorn --reload` only watches `.py` files by default.
-- Markdown is rendered via `markdown-it-py`. Frontmatter is parsed via `python-frontmatter`. Both yaml and markdown are tiny — sub-millisecond re-read on each request.
+- `src/data/site.yaml` holds bio, positioning, education, certifications, experience timeline, plugins, and social links. Loaded by `src/lib/site.ts` (typed `Site`).
+- `src/content/projects/*.md` are case studies with YAML frontmatter (`title`, `slug`, `year`, `summary`, `github`, `homepage`, `order`). The schema is in `src/content.config.ts`; `slug` is the URL, not the filename.
+- `getProjects()` in `src/lib/site.ts` returns projects sorted by `order`.
+- Markdown uses Astro's built-in renderer with `smartypants` and syntax highlighting off, so text and code blocks render as written and code uses the site CSS.
 
-**Routes:**
-- `GET /` — landing (`pages/index.html`): hero, education, certifications, projects, experience timeline
-- `GET /projects` — full project index (`pages/project_index.html`)
-- `GET /projects/{slug}` — rendered case study (`pages/project_detail.html`)
-- `GET /about` — about page (`pages/about.html`) — fuller bio + same education/certifications/experience
-- `GET /robots.txt` — allow-all
-- 404s render `pages/404.html` via a custom exception handler
+**Routes** (`src/pages/`):
+- `/` — `index.astro`: hero, resume button, top two projects
+- `/projects` — `projects/index.astro`: all projects, then the Plugins section (from `site.plugins`, external GitHub links)
+- `/projects/{slug}` — `projects/[slug].astro`: rendered case study
+- `/about` — `about.astro`: fuller bio, education, certifications, experience
+- `/robots.txt`, `/sitemap.xml` — `.ts` endpoints
+- `404.astro` — served by Vercel for unknown paths
 
-**Templates:** All pages extend `templates/base.html`, which renders `<head>` (with meta description + OG/Twitter cards derived from `{% block title %}` and `{% block description %}`), the top nav, content block, and footer. Active nav link is set by an `active` string in each route's context.
+**Layout:** every page wraps `src/layouts/Base.astro` (head with meta description + OG/Twitter tags from `title`/`description` props, nav, footer). Active nav link comes from the `active` prop. Canonical URLs are clean paths (`/about`); the build uses `build.format: "file"` + `trailingSlash: "never"`.
 
-## Adding or editing content
+**Static files:** `public/static/` (served at `/static/...`): `css/styles.css`, `favicon.svg`, `resume.pdf`. Replace the PDF in place when updating.
 
-- New project: drop a new `.md` in `app/content/projects/` with the standard frontmatter. No code change needed.
-- Edit hero / education / experience / footer links: `app/content/site.yaml` is the single source.
-- Resume PDF: `app/static/resume.pdf`. Replace this file in place when updating.
+## Tests
+
+`tests/public-email.test.mjs` guards the public contact alias: the private address must not appear in `src/`, `public/`, `dist/`, or inside the résumé PDF's compressed streams.
 
 ## What's intentionally NOT here
 
-- No Tailwind, no Basecoat, no HTMX, no client JS. The aesthetic doesn't need them.
-- No build step. CSS, SVG favicon, and PDF are served as-is.
+- No Tailwind, no client JS, no UI framework islands. The aesthetic doesn't need them.
+- No CMS, database, or server: it's a static site.
 - No analytics or tracking.

@@ -1,64 +1,58 @@
 # vernondev.com
 
-Personal site for Will Vernon: FastAPI + Jinja2, markdown-driven content, no JS, no framework.
+Personal site for Will Vernon. Static site built with [Astro](https://astro.build): content lives in markdown and yaml, every page is plain HTML at build time, no client-side JavaScript. Deployed on Vercel.
 
 ## Quickstart
 
-```fish
-python3 -m venv .venv
-source .venv/bin/activate.fish
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+```sh
+npm install
+npm run dev       # http://localhost:4321, reloads on save
+npm test          # builds the site, then checks it
 ```
-
-Open `http://127.0.0.1:8000`.
 
 ## Structure
 
 ```
-app/
-  main.py                       # FastAPI routes + markdown loader
-  content/
-    site.yaml                   # name, positioning, currently, social links
-    projects/
-      statline.md
-      twitter-live-sentiment.md
-      nfl-scores-lines.md
-      cowboys-salary-cap.md
-      genie-ai-studio.md
-  templates/
-    base.html                   # shell: <head>, top nav, footer
-    pages/
-      index.html                # /
-      project_index.html        # /projects
-      project_detail.html       # /projects/{slug}
-      about.html                # /about
-      404.html
-  static/
-    css/styles.css
-    favicon.svg
-    resume.pdf
+src/
+  data/site.yaml            # bio, education, experience, plugins, social links
+  content/projects/*.md     # one case study per file
+  content.config.ts         # frontmatter schema for projects
+  lib/site.ts               # loads site.yaml + sorted projects
+  layouts/Base.astro        # <head>, nav, footer shared by every page
+  components/               # ProjectRow, Timeline, ResumeButton
+  pages/                    # one file per route
+    index.astro             # /
+    about.astro             # /about
+    projects/index.astro    # /projects
+    projects/[slug].astro   # /projects/<slug>
+    404.astro
+    robots.txt.ts, sitemap.xml.ts
+public/static/              # served as-is: styles.css, favicon.svg, resume.pdf
+tests/                      # node:test checks against the built site
 ```
 
 ## Adding a project
 
-1. Drop a new `.md` file in `app/content/projects/` with frontmatter:
+Drop a new `.md` file in `src/content/projects/`:
 
-   ```yaml
-   ---
-   title: Project Name
-   slug: project-name
-   year: 2025
-   summary: One-line summary.
-   github: https://github.com/you/repo
-   homepage: https://example.com
-   order: 3
-   ---
-   ```
+```yaml
+---
+title: Project Name
+slug: project-name
+year: 2025
+summary: One-line summary.
+github: https://github.com/you/repo
+homepage: https://example.com
+order: 3
+---
+```
 
-2. Write the markdown body. Suggested section skeleton: Problem / Approach / Architecture / Tradeoffs / Result.
-3. Reload the page. YAML and markdown are read on every request (uvicorn `--reload` only watches `.py` files). Lower `order` = higher in the list.
+Lower `order` = higher in the list; the two lowest appear on the home page. The build fails with a clear message if a required field is missing.
 
-## Editing the hero / footer
+## Adding a plugin
 
-`app/content/site.yaml` is the single source of truth for name, positioning sentence, "currently" line, and footer links.
+Add an entry under `plugins:` in `src/data/site.yaml` (`title`, `year`, `summary`, `github`). Plugins are listed at the bottom of `/projects` and link straight to GitHub.
+
+## Deploying
+
+Push to GitHub. Vercel builds every branch: `main` goes to vernondev.com, other branches get a preview URL. `vercel.json` sets the framework and clean URLs (`/about`, not `/about.html`).

@@ -1,0 +1,18 @@
+{
+  "name": "vernondev",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "astro build && node --test"
+  },
+  "dependencies": {
+    "astro": "^7.4.1",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

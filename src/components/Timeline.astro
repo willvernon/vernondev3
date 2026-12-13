@@ -1,0 +1,24 @@
+---
+// Job history list, used for both experience sections on /about.
+import type { Site } from "../lib/site";
+
+interface Props {
+  jobs: Site["experience"];
+}
+
+const { jobs } = Astro.props;
+---
+
+<div class="timeline">
+  {
+    jobs.map((job) => (
+      <div class="timeline-entry">
+        <div class="timeline-dates">{job.dates}</div>
+        <div class="timeline-title">
+          <strong>{job.role}</strong> · <span class="muted">{job.company}</span>
+        </div>
+        {job.detail && <p class="timeline-detail">{job.detail}</p>}
+      </div>
+    ))
+  }
+</div>

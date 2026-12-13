@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import { site, getProjects } from "../../lib/site";
+
+const projects = await getProjects();
+const plugins = site.plugins ?? [];
+---
+
+<Base title={`Projects · ${site.name}`} description={`Selected projects by ${site.name}.`} active="projects">
+  <h1>Projects</h1>
+  {projects.map((p) => <ProjectRow href={`/projects/${p.data.slug}`} {...p.data} />)}
+
+  {
+    plugins.length > 0 && (
+      <>
+        <h2>Plugins</h2>
+        {plugins.map((p) => (
+          <ProjectRow href={p.github} external {...p} />
+        ))}
+      </>
+    )
+  }
+</Base>

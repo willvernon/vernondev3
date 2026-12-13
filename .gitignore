@@ -44,3 +44,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+.vercel/

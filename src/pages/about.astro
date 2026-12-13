@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import ResumeButton from "../components/ResumeButton.astro";
+import Timeline from "../components/Timeline.astro";
+import { site } from "../lib/site";
+---
+
+<Base
+  title={`About · ${site.name}`}
+  description={`About ${site.name}: Carmel / Indianapolis, finishing a master's in Data Science.`}
+  active="about"
+>
+  <h1>About</h1>
+
+  <p>
+    I'm based in Carmel / Indianapolis, finishing a master's in Data Science at CU Boulder (expected early 2027).
+    Before the degree I did frontend development, technical project delivery, and data operations: inventory
+    interfaces, delivery of an internal operations application, and a dealer-system record migration.
+  </p>
+
+  <p>
+    I started the master's in 2023 to grow into the software engineering that actually interests me. Right now my
+    main project is Statline: a local NFL lakehouse in Python, SQL, DuckDB/DuckLake, dbt, and Dagster.
+  </p>
+
+  <p>
+    Former student-athlete, ongoing sports-analytics habit. Most of my side projects end up touching sports somehow.
+  </p>
+
+  <ResumeButton />
+
+  <h2>Education</h2>
+  {
+    site.education.map((ed) => (
+      <div class="ed-entry">
+        <div class="ed-row">
+          <span class="ed-degree">
+            {ed.degree} · <span class="muted">{ed.institution}</span>
+          </span>
+          <span class="ed-dates">{ed.dates}</span>
+        </div>
+        {ed.detail && <p class="ed-detail">{ed.detail}</p>}
+      </div>
+    ))
+  }
+
+  <h2>Certifications</h2>
+  <ul class="cert-list">
+    {
+      site.certifications.map((c) => (
+        <li>
+          <span>
+            <span class="cert-title">{c.title}</span> · <span class="muted">{c.issuer}</span>
+          </span>
+          <span class="cert-date">{c.date}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Technical experience</h2>
+  <Timeline jobs={site.experience} />
+
+  {
+    site.additional_experience && (
+      <>
+        <h2>Additional experience</h2>
+        <Timeline jobs={site.additional_experience} />
+      </>
+    )
+  }
+
+  <h2>Stack</h2>
+  <p>
+    Python and SQL on the data side (pandas, DuckDB/DuckLake, dbt, Dagster, Parquet). Hugging Face transformers on the
+    Data Mining capstone. Web, 2021 to 2023: Twig, JavaScript, TypeScript, React, Next.js. Tooling: Git, Docker
+    Compose, uv.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Best reached by email at <a href={`mailto:${site.email}`}>{site.email}</a>, or on
+    <a href={site.linkedin_url}>LinkedIn</a>.
+  </p>
+</Base>
