@@ -1,6 +1,6 @@
 # vernondev.com
 
-Personal site for Will Vernon. Static site built with [Astro](https://astro.build): content lives in markdown and yaml, every page is plain HTML at build time, no client-side JavaScript. Deployed on Vercel.
+My personal site. It's a static [Astro](https://astro.build) site: content lives in markdown and yaml, every page is built to plain HTML, and there's no client-side JavaScript. Deployed on Vercel.
 
 ## Quickstart
 
@@ -41,7 +41,7 @@ title: Project Name
 slug: project-name
 year: 2025
 summary: One-line summary.
-github: https://github.com/you/repo
+github: https://github.com/willvernon/repo
 homepage: https://example.com
 order: 3
 ---
