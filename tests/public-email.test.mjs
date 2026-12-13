@@ -38,7 +38,7 @@ function* walk(dir) {
 test("site.yaml uses the public alias", () => {
   const site = parse(readFileSync("src/data/site.yaml", "utf8"));
   assert.equal(site.email, NEW);
-  assert.equal(site.url, "https://vernondev.com");
+  assert.equal(site.url, "https://www.vernondev.com");
   assert.equal(site.linkedin_url, "https://www.linkedin.com/in/wmvernon");
   assert.equal(site.resume_url, "/static/resume.pdf");
 });
@@ -65,16 +65,16 @@ test("built pages use the public mailto", () => {
   }
   assert.ok(dist("about.html").includes(`>${NEW}</a>`));
   const home = dist("index.html");
-  assert.ok(home.includes('rel="canonical" href="https://vernondev.com/"'));
+  assert.ok(home.includes('rel="canonical" href="https://www.vernondev.com/"'));
   assert.ok(home.includes("https://www.linkedin.com/in/wmvernon"));
   assert.ok(home.includes('href="/static/resume.pdf"'));
 
   const robots = dist("robots.txt");
   assert.ok(!robots.includes(PRIVATE_DOMAIN));
-  assert.ok(robots.includes("Sitemap: https://vernondev.com/sitemap.xml"));
+  assert.ok(robots.includes("Sitemap: https://www.vernondev.com/sitemap.xml"));
   const sitemap = dist("sitemap.xml");
   assert.ok(!sitemap.includes("proton"));
-  assert.ok(sitemap.includes("https://vernondev.com/"));
+  assert.ok(sitemap.includes("https://www.vernondev.com/"));
 });
 
 test("résumé ships unchanged and its compressed streams hold no private address", () => {

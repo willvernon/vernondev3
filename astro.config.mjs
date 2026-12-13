@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://vernondev.com",
+  site: "https://www.vernondev.com",
   // Clean URLs with no trailing slash (/about, not /about/), matching the old site.
   // vercel.json has the matching cleanUrls/trailingSlash settings.
   trailingSlash: "never",
