@@ -41,7 +41,8 @@
   --bg: #161616;
   --text: #e8e8e8;
   --muted: #888888;
-  --accent: #ef4444;
+  --accent: #7393d6;      /* navy blue, 5.9:1 on --bg */
+  --code-accent: #c3d3f2; /* light tint of the accent for inline code */
   --border: #2a2a2a;
   --code-bg: #0d0d0d;
 }
@@ -262,7 +263,7 @@ article.case-study code {
   padding: 1px 6px;
   border-radius: 3px;
   font-size: 13px;
-  color: #ffb4b4;
+  color: var(--code-accent);
 }
 
 article.case-study pre {

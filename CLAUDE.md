@@ -12,7 +12,7 @@ npm test         # astro build, then node:test against dist/
 
 ## Architecture
 
-Personal site (vernondev.com). Static [Astro](https://astro.build) site: content lives in markdown + yaml, Astro renders every page to plain HTML at build time. Deployed on Vercel (`vercel.json` pins the framework and clean URLs). No client JS, no CSS framework — bear-blog aesthetic: dark background, red accent, uppercase bold headings, single column (~720px).
+Personal site (vernondev.com). Static [Astro](https://astro.build) site: content lives in markdown + yaml, Astro renders every page to plain HTML at build time. Deployed on Vercel (`vercel.json` pins the framework and clean URLs). No client JS, no CSS framework — bear-blog aesthetic: dark background, navy-blue accent (`--accent` in the CSS, also hardcoded in `favicon.svg`), uppercase bold headings, single column (~720px).
 
 **Content pipeline:**
 - `src/data/site.yaml` holds bio, positioning, education, certifications, experience timeline, plugins, and social links. Loaded by `src/lib/site.ts` (typed `Site`).
