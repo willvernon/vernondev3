@@ -17,7 +17,7 @@ Personal site (vernondev.com). Static [Astro](https://astro.build) site: content
 **Content pipeline:**
 - `src/data/site.yaml` holds bio, positioning, education, certifications, experience timeline, plugins, and social links. Loaded by `src/lib/site.ts` (typed `Site`).
 - `src/content/projects/*.md` are case studies with YAML frontmatter (`title`, `slug`, `year`, `summary`, `github`, `homepage`, `order`). The schema is in `src/content.config.ts`; `slug` is the URL, not the filename.
-- `getProjects()` in `src/lib/site.ts` returns projects sorted by `order`.
+- `getProjects()` in `src/lib/site.ts` returns projects sorted by `year` (newest first), then `order` within a year. Lists show the year, so keep them chronological.
 - Markdown uses Astro's built-in renderer with `smartypants` and syntax highlighting off, so text and code blocks render as written and code uses the site CSS.
 
 **Routes** (`src/pages/`):

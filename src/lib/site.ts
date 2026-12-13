@@ -25,8 +25,8 @@ export type Site = {
 // Parsed at build time; every page is plain HTML after that.
 export const site: Site = parse(rawSite);
 
-// Projects sorted by `order` (lowest first).
+// Projects sorted newest year first; `order` (lowest first) breaks ties within a year.
 export async function getProjects() {
   const all = await getCollection("projects");
-  return all.sort((a, b) => a.data.order - b.data.order);
+  return all.sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
 }

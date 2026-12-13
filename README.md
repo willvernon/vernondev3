@@ -47,7 +47,7 @@ order: 3
 ---
 ```
 
-Lower `order` = higher in the list; the five lowest appear on the home page. The build fails with a clear message if a required field is missing.
+Projects are listed newest year first; within the same year, lower `order` comes first. The top five appear on the home page. The build fails with a clear message if a required field is missing.
 
 ## Adding a plugin
 

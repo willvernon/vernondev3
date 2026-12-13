@@ -4,7 +4,7 @@ import ProjectRow from "../components/ProjectRow.astro";
 import ResumeButton from "../components/ResumeButton.astro";
 import { site, getProjects } from "../lib/site";
 
-// The landing page shows the top five projects by `order`.
+// The landing page shows the five newest projects (see getProjects for the sort).
 const featured = (await getProjects()).slice(0, 5);
 ---
 
