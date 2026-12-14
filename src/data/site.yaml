@@ -1,6 +1,6 @@
 name: Will Vernon
 url: "https://www.vernondev.com"
-positioning: "Data Science master's student at CU Boulder. My main project is Statline, a local NFL lakehouse built with Python, SQL, DuckDB, dbt and Dagster."
+positioning: "Data Science master's student at CU Boulder. My main project is Statline, a local NFL lakehouse built with Python, SQL, DuckDB, dbt and Prefect."
 currently: "Finishing my MS at CU Boulder (by May 2027)"
 email: "wvern@protonmail.com"
 github_url: "https://github.com/willvernon"
