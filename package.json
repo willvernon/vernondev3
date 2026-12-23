@@ -9,7 +9,7 @@
     "test": "astro build && node --test"
   },
   "dependencies": {
-    "astro": "^7.4.1",
+    "astro": "^7.4.7",
     "yaml": "^2.9.1"
   },
   "engines": {
