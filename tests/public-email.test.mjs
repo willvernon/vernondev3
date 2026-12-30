@@ -17,6 +17,7 @@ const HTML_PAGES = [
   "index.html",
   "about.html",
   "projects.html",
+  "projects/agent-context.html",
   "projects/statline.html",
   "projects/nfl-scores-lines.html",
   "projects/cowboys-salary-cap.html",
